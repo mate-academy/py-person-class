@@ -14,9 +14,11 @@ def create_person_list(people: list) -> list:
     ]
 
     for person, person_data in zip(person_list, people):
-        if person_data.get("wife"):
-            person.wife = Person.people[person_data["wife"]]
-        if person_data.get("husband"):
-            person.husband = Person.people[person_data["husband"]]
+        wife_name = person_data.get("wife")
+        if wife_name is not None:
+            person.wife = Person.people[wife_name]
+        husband_name = person_data.get("husband")
+        if husband_name is not None:
+            person.husband = Person.people[husband_name]
 
     return person_list
