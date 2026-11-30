@@ -11,13 +11,11 @@ def create_person_list(peoples :list) -> list:
     persons_list = []
     for data in peoples:
         persons_list.append(Person(data["name"], data["age"]))
-
     for data in peoples:
         person = Person.people[data["name"]]
         partner_name = data.get("wife")
         if partner_name is not None:
             person.wife = Person.people[partner_name]
-
     for data in peoples:
         person = Person.people[data["name"]]
         partner_name = data.get("husband")
