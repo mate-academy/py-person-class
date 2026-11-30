@@ -39,4 +39,3 @@ print(person_list[2].husband.name)
 
 
 print(isinstance(person_list[2], Person))
-print(Person.people)
