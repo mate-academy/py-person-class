@@ -13,11 +13,12 @@ def create_person_list(people: list) -> list:
     ]
 
     for person_dict, person_obj in zip(people, person_list):
-        if person_dict.get("wife"):
-            wife_name = person_dict["wife"]
+        wife_name = person_dict.get("wife")
+        husband_name = person_dict.get("husband")
+
+        if wife_name is not None:
             setattr(person_obj, "wife", Person.people[wife_name])
-        elif person_dict.get("husband"):
-            husband_name = person_dict["husband"]
+        elif husband_name is not None:
             setattr(person_obj, "husband", Person.people[husband_name])
 
     return person_list
