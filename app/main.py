@@ -1,8 +1,20 @@
+#
 class Person:
-    # write your code here
-    pass
+    people = {}
+
+    def __init__(self, name: str, age: int) -> None:
+        self.name = name
+        self.age = age
+        Person.people[name] = self
 
 
 def create_person_list(people: list) -> list:
-    # write your code here
-    pass
+    person_list = [Person(person_data["name"],
+                          person_data["age"])for person_data in people]
+    for data in people:
+        person = Person.people[data["name"]]
+        if data.get("wife") is not None:
+            person.wife = Person.people[data["wife"]]
+        elif data.get("husband") is not None:
+            person.husband = Person.people[data["husband"]]
+    return person_list
