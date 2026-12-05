@@ -8,8 +8,8 @@ class Person:
 
 
 def create_person_list(people: list) -> list:
-    # write your code here
     person_list = []
+
     for person_data in people:
         person_list.append(Person(person_data["name"], person_data["age"]))
     for index in range(len(people)):
