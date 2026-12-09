@@ -20,4 +20,3 @@ def create_person_list(people: list[dict]) -> list[Person]:
             person_instance.husband = Person.people[person_dict["husband"]]
 
     return person_list
-
