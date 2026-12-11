@@ -35,5 +35,4 @@ print(person_list)
 print(person_list[0].wife.name)
 print(person_list[2].husband.name)
 
-
 print(isinstance(person_list[2], Person))
