@@ -8,9 +8,8 @@ class Person:
 
 
 def create_person_list(peoples :list) -> list:
-    persons_list = []
-    for data in peoples:
-        persons_list.append(Person(data["name"], data["age"]))
+    persons_list = [Person(data["name"], data["age"]) for data in peoples]
+
     for data in peoples:
         person = Person.people[data["name"]]
         partner_name = data.get("wife")
