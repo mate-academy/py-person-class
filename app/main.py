@@ -8,13 +8,13 @@ class Person:
     ) -> None:
         self.name = name
         self.age = age
+        Person.people[self.name] = self
 
 
 def create_person_list(people : list[dict]) -> list:
     person_list = []
     for ps in range(0, len(people)):  # first pass to create person_list[]
         person = Person(people[ps].get("name", 0), people[ps].get("age", 0))
-        Person.people.update({person.name : person})
         person_list.append(person)
     for ps in range(0, len(people)):  # second pass to connect up spouses
         if (people[ps].get("husband")) is not None:
