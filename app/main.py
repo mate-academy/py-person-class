@@ -16,12 +16,11 @@ def create_person_list(people: list) -> list:
 
     for person in list_person:
         for one_human in people:
-            if (person.name == one_human["name"]
-                    and any(one_human.get(key)
-                            for key in ("wife", "husband"))):
-                if one_human.get("wife"):
-                    person.wife = Person.people[one_human["wife"]]
-                elif one_human.get("husband"):
-                    person.husband = Person.people[one_human["husband"]]
-                break
+            if person.name != one_human["name"]:
+                continue
+            if one_human.get("wife"):
+                person.wife = Person.people[one_human["wife"]]
+            elif one_human.get("husband"):
+                person.husband = Person.people[one_human["husband"]]
+            break
     return list_person
