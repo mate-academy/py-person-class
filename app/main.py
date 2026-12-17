@@ -1,8 +1,26 @@
+# noinspection PyTypeChecker
 class Person:
-    # write your code here
-    pass
+
+    people = {}
+
+    def __init__(self, name: str, age: int) -> None:
+        self.name = name
+        self.age = age
+        Person.people[name] = self
 
 
 def create_person_list(people: list) -> list:
-    # write your code here
-    pass
+    list_person = []
+    for person in people:
+        list_person.append(Person(person["name"], person["age"]))
+
+    for person in list_person:
+        for one_human in people:
+            if person.name != one_human["name"]:
+                continue
+            if one_human.get("wife"):
+                person.wife = Person.people[one_human["wife"]]
+            elif one_human.get("husband"):
+                person.husband = Person.people[one_human["husband"]]
+            break
+    return list_person
