@@ -7,6 +7,7 @@ class Person:
         self.age = age
         Person.people[name] = self
 
+
 def create_person_list(people: list[dict]) -> list[Person]:
     Person.people.clear()
 
