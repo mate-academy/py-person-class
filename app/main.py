@@ -1,6 +1,6 @@
 class Person:
     # write your code here
-    people={}
+    people = {}
     def __init__(self, name: str, age: int):
         self.name = name
         self.age = age
