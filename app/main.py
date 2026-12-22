@@ -11,9 +11,9 @@ def create_person_list(people: list) -> list:
     person_list = [Person(person["name"], person["age"]) for person in people]
 
     for person, person_data in zip(person_list, people):
-        if person_data.get("wife"):
+        if person_data.get("wife") is not None:
             person.wife = Person.people[person_data["wife"]]
-        elif person_data.get("husband"):
+        elif person_data.get("husband") is not None:
             person.husband = Person.people[person_data["husband"]]
 
     return person_list
