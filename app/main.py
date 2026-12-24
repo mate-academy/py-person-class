@@ -1,7 +1,7 @@
 class Person:
     people = {}
 
-    def __init__(self, name: str, age: int):
+    def __init__(self, name: str, age: int) -> None:
         self.name = name
         self.age = age
 
@@ -11,14 +11,11 @@ class Person:
 def create_person_list(people: list) -> list:
     Person.people = {}
 
-    person_list = []
+    person_list = [
+        Person(person["name"], person["age"])
+        for person in people
+    ]
 
-    # Faza 1: Krijojmë të gjithë personat
-    for person in people:
-        new_person = Person(person["name"], person["age"])
-        person_list.append(new_person)
-
-    # Faza 2: Lidhim personat me bashkëshortët
     for person in people:
         name = person["name"]
 
