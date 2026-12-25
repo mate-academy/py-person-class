@@ -17,19 +17,21 @@ class Person:
         self.husband = husband
 
 
-def create_person_list(people: list) -> list:
+def create_person_list(people: list[dict]) -> list[Person]:
     result = []
 
-    for person in people:
-        result.append(Person(person["name"], person["age"]))
+    for person_data in people:
+        result.append(
+            Person(person_data["name"], person_data["age"])
+        )
 
-    for person in people:
-        person = Person.people[person["name"]]
+    for person_data in people:
+        person = Person.people[person_data["name"]]
 
-        if person.get("wife") is not None:
-            person.add_wife(Person.people[person["wife"]])
+        if person_data.get("wife") is not None:
+            person.wife = Person.people[person_data["wife"]]
 
-        if person.get("husband") is not None:
-            person.add_husband(Person.people[person["husband"]])
+        if person_data.get("husband") is not None:
+            person.husband = Person.people[person_data["husband"]]
 
     return result
