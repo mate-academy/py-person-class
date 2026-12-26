@@ -1,8 +1,11 @@
 class Person:
-    # write your code here
-    pass
+    alive = True
+
+    def __init__(self, name: str, age: int) -> None:
+        self.name = name
+        self.age = age
 
 
-def create_person_list(people: list) -> list:
-    # write your code here
-    pass
+jack = Person("Jack", 22)
+stephan = Person("Stephan", 21)
+ivan = Person("Ivan", 32)
