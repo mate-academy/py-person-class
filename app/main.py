@@ -8,17 +8,18 @@ class Person:
 
 
 def create_person_list(people: list[dict]) -> list[Person]:
-    # First pass: create all Person instances so they are registered in Person.people
+    Person.people = {}
+
     person_list = [
-        Person(person_data["name"], person_data["age"])
-        for person_data in people
+        Person(person["name"], person["age"])
+        for person in people
     ]
 
-    # Second pass: link wife/husband attributes if they exist and are not None
-    for person_data, person_instance in zip(people, person_list):
-        if person_data.get("wife") is not None:
-            person_instance.wife = Person.people[person_data["wife"]]
-        if person_data.get("husband") is not None:
-            person_instance.husband = Person.people[person_data["husband"]]
+    for person, data in zip(person_list, people):
+        if data.get("wife") is not None:
+            person.wife = Person.people[data["wife"]]
+
+        if data.get("husband") is not None:
+            person.husband = Person.people[data["husband"]]
 
     return person_list
