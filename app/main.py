@@ -1,30 +1,24 @@
 class Person:
     people = {}
 
-    def __init__(self, name: str, age: int | None = None) -> None:
+    def __init__(self, name: str, age: int) -> None:
         self.name = name
         self.age = age
-        self.people[name] = self
+        Person.people[name] = self
 
 
-def create_person_list(people: list[dict]) -> list:
-    list_of_objects = []
-    for person in people:
-        person_name = person["name"]
-        person_age = person["age"]
+def create_person_list(people: list[dict]) -> list[Person]:
+    # First pass: create all Person instances so they are registered in Person.people
+    person_list = [
+        Person(person_data["name"], person_data["age"])
+        for person_data in people
+    ]
 
-        persion_instance = Person.people.get(person_name)
-        current_person = persion_instance or Person(person_name, person_age)
+    # Second pass: link wife/husband attributes if they exist and are not None
+    for person_data, person_instance in zip(people, person_list):
+        if person_data.get("wife") is not None:
+            person_instance.wife = Person.people[person_data["wife"]]
+        if person_data.get("husband") is not None:
+            person_instance.husband = Person.people[person_data["husband"]]
 
-        wife_name = person.get("wife")
-        if wife_name is not None:
-            current_person.wife = Person.people.get(wife_name) or Person(wife_name)
-
-        husband_name = person.get("husband")
-        if husband_name is not None:
-            existing_husband = Person.people.get(husband_name)
-            current_person.husband = existing_husband or Person(husband_name)
-
-        list_of_objects.append(current_person)
-
-    return list_of_objects
+    return person_list
