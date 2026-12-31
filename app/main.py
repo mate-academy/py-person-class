@@ -23,5 +23,4 @@ def create_person_list(people: list[dict]) -> list[Person]:
         husband_name = person_data.get("husband")
         if husband_name is not None:
             person_list[i].husband = Person.people[husband_name]
-
     return person_list
