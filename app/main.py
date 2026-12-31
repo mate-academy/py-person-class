@@ -15,11 +15,9 @@ def create_person_list(people: list[dict]) -> list[Person]:
 
     for i in range(len(person_list)):
         person_data = people[i]
-
         wife_name = person_data.get("wife")
         if wife_name is not None:
             person_list[i].wife = Person.people[wife_name]
-
         husband_name = person_data.get("husband")
         if husband_name is not None:
             person_list[i].husband = Person.people[husband_name]
